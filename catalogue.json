@@ -1,0 +1,588 @@
+{
+  "categories": [
+    {
+      "id": "shoulders",
+      "name": "Shoulders"
+    },
+    {
+      "id": "posterior",
+      "name": "Posterior"
+    },
+    {
+      "id": "biceps",
+      "name": "Biceps"
+    },
+    {
+      "id": "abs",
+      "name": "Abs"
+    },
+    {
+      "id": "triceps",
+      "name": "Triceps"
+    },
+    {
+      "id": "back",
+      "name": "Back"
+    },
+    {
+      "id": "quads",
+      "name": "Quads"
+    },
+    {
+      "id": "chest",
+      "name": "Chest"
+    },
+    {
+      "id": "lower-back",
+      "name": "Lower back"
+    },
+    {
+      "id": "forearms",
+      "name": "Forearms"
+    },
+    {
+      "id": "calves",
+      "name": "Calves"
+    },
+    {
+      "id": "pull",
+      "name": "Pull"
+    },
+    {
+      "id": "core",
+      "name": "Core"
+    },
+    {
+      "id": "ankle",
+      "name": "Ankle"
+    },
+    {
+      "id": "press",
+      "name": "Press"
+    },
+    {
+      "id": "extensors",
+      "name": "Extensors"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "pike-push-up",
+      "categoryID": "shoulders",
+      "name": "Pike push-up",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "lateral-raise",
+      "categoryID": "shoulders",
+      "name": "Lateral raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "dumbbell-shoulder-press",
+      "categoryID": "shoulders",
+      "name": "Dumbbell shoulder press",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "face-pulls",
+      "categoryID": "shoulders",
+      "name": "Face pulls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "glute-bridge",
+      "categoryID": "posterior",
+      "name": "Glute bridge",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "long-lunge",
+      "categoryID": "posterior",
+      "name": "Long lunge",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "deadlift",
+      "categoryID": "posterior",
+      "name": "Deadlift",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "bicep-push-ups",
+      "categoryID": "biceps",
+      "name": "Bicep push-ups",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "dumbbell-curls",
+      "categoryID": "biceps",
+      "name": "Dumbbell curls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "cross-body-hammer-curls",
+      "categoryID": "biceps",
+      "name": "Cross-body hammer curls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "chin-ups",
+      "categoryID": "biceps",
+      "name": "Chin-ups",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "crunch",
+      "categoryID": "abs",
+      "name": "Crunch",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "leg-raise",
+      "categoryID": "abs",
+      "name": "Leg raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "bicycle-crunch",
+      "categoryID": "abs",
+      "name": "Bicycle crunch",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "plank",
+      "categoryID": "abs",
+      "name": "Plank",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "ab-wheel",
+      "categoryID": "abs",
+      "name": "Ab wheel",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "chair-dip",
+      "categoryID": "triceps",
+      "name": "Chair dip",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "dumbbell-skull-crushers",
+      "categoryID": "triceps",
+      "name": "Dumbbell skull crushers",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "parallel-bar-dips",
+      "categoryID": "triceps",
+      "name": "Parallel-bar dips",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "prone-y-raise",
+      "categoryID": "back",
+      "name": "Prone Y raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "butterflies",
+      "categoryID": "back",
+      "name": "Butterflies",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "dumbbell-rows",
+      "categoryID": "back",
+      "name": "Dumbbell rows",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "pull-ups",
+      "categoryID": "back",
+      "name": "Pull-ups",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "inverted-rows",
+      "categoryID": "back",
+      "name": "Inverted rows",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "extension-y-raise",
+      "categoryID": "back",
+      "name": "Extension Y raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "air-squat",
+      "categoryID": "quads",
+      "name": "Air squat",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "short-lunge",
+      "categoryID": "quads",
+      "name": "Short lunge",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "leg-press",
+      "categoryID": "quads",
+      "name": "Leg press",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "forward-lunge",
+      "categoryID": "quads",
+      "name": "Forward lunge",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "push-ups",
+      "categoryID": "chest",
+      "name": "Push-ups",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "dumbbell-bench-press",
+      "categoryID": "chest",
+      "name": "Dumbbell bench press",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "bench-press",
+      "categoryID": "chest",
+      "name": "Bench press",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "pronated-finger-plank",
+      "categoryID": "forearms",
+      "name": "Pronated finger plank",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "supinated-finger-plank",
+      "categoryID": "forearms",
+      "name": "Supinated finger plank",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "wrist-curls",
+      "categoryID": "forearms",
+      "name": "Wrist curls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "wrist-extensions",
+      "categoryID": "forearms",
+      "name": "Wrist extensions",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "preacher-hammer-curls",
+      "categoryID": "forearms",
+      "name": "Preacher hammer curls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "prone-y-leg-raise",
+      "categoryID": "lower-back",
+      "name": "Prone Y leg raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "back-extension",
+      "categoryID": "lower-back",
+      "name": "Back extension",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "good-mornings",
+      "categoryID": "lower-back",
+      "name": "Good mornings",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "prone-y-arm-leg-raise",
+      "categoryID": "lower-back",
+      "name": "Prone Y arm & leg raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "standing-calf-raise",
+      "categoryID": "calves",
+      "name": "Standing calf raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-cossack-squat",
+      "categoryID": "quads",
+      "name": "Cossack squat",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-ring-face-pulls",
+      "categoryID": "pull",
+      "name": "Ring face pulls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-hanging-knee-raise",
+      "categoryID": "core",
+      "name": "Hanging knee raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-seated-calf-raise",
+      "categoryID": "ankle",
+      "name": "Seated calf raise",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-ring-press",
+      "categoryID": "press",
+      "name": "Ring press",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-ring-hamstring-curl",
+      "categoryID": "posterior",
+      "name": "Ring hamstring curl",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-hip-thrust",
+      "categoryID": "posterior",
+      "name": "Hip thrust",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-curl-variations",
+      "categoryID": "biceps",
+      "name": "Supinated/neutral/hammer curls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-forearm-pronation-supination",
+      "categoryID": "biceps",
+      "name": "Forearm pronation/supination",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-ez-curls",
+      "categoryID": "biceps",
+      "name": "EZ curls",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-hanging-tibialis-raises",
+      "categoryID": "extensors",
+      "name": "Hanging tibialis raises",
+      "defaultRepetitionTarget": 100
+    },
+    {
+      "id": "joint-focus-finger-extensions",
+      "categoryID": "extensors",
+      "name": "Elastic-band finger extensions",
+      "defaultRepetitionTarget": 100
+    }
+  ],
+  "initialExerciseIDs": [
+    "pike-push-up",
+    "glute-bridge",
+    "long-lunge",
+    "bicep-push-ups",
+    "crunch",
+    "leg-raise",
+    "bicycle-crunch",
+    "plank",
+    "chair-dip",
+    "prone-y-raise",
+    "butterflies",
+    "short-lunge",
+    "air-squat",
+    "push-ups",
+    "prone-y-leg-raise",
+    "pronated-finger-plank",
+    "supinated-finger-plank",
+    "standing-calf-raise"
+  ],
+  "programTemplates": [
+    {
+      "id": "default",
+      "name": "Default",
+      "exerciseIDs": [
+        "pike-push-up",
+        "glute-bridge",
+        "long-lunge",
+        "bicep-push-ups",
+        "crunch",
+        "leg-raise",
+        "bicycle-crunch",
+        "plank",
+        "chair-dip",
+        "prone-y-raise",
+        "butterflies",
+        "short-lunge",
+        "air-squat",
+        "push-ups",
+        "prone-y-leg-raise",
+        "pronated-finger-plank",
+        "supinated-finger-plank",
+        "standing-calf-raise"
+      ]
+    },
+    {
+      "id": "dumbbell",
+      "name": "Dumbbell",
+      "exerciseIDs": [
+        "lateral-raise",
+        "dumbbell-shoulder-press",
+        "glute-bridge",
+        "long-lunge",
+        "dumbbell-curls",
+        "cross-body-hammer-curls",
+        "crunch",
+        "leg-raise",
+        "bicycle-crunch",
+        "plank",
+        "chair-dip",
+        "dumbbell-skull-crushers",
+        "butterflies",
+        "dumbbell-rows",
+        "short-lunge",
+        "air-squat",
+        "push-ups",
+        "dumbbell-bench-press",
+        "prone-y-arm-leg-raise",
+        "wrist-curls",
+        "wrist-extensions",
+        "standing-calf-raise"
+      ]
+    },
+    {
+      "id": "gym",
+      "name": "Gym",
+      "exerciseIDs": [
+        "lateral-raise",
+        "face-pulls",
+        "glute-bridge",
+        "long-lunge",
+        "deadlift",
+        "dumbbell-curls",
+        "cross-body-hammer-curls",
+        "chin-ups",
+        "crunch",
+        "leg-raise",
+        "bicycle-crunch",
+        "plank",
+        "ab-wheel",
+        "chair-dip",
+        "dumbbell-skull-crushers",
+        "pull-ups",
+        "inverted-rows",
+        "extension-y-raise",
+        "short-lunge",
+        "air-squat",
+        "leg-press",
+        "push-ups",
+        "dumbbell-bench-press",
+        "bench-press",
+        "back-extension",
+        "good-mornings",
+        "wrist-curls",
+        "wrist-extensions",
+        "preacher-hammer-curls",
+        "standing-calf-raise"
+      ]
+    },
+    {
+      "id": "joint-focus",
+      "name": "Joint focus",
+      "exerciseIDs": [
+        "forward-lunge",
+        "joint-focus-cossack-squat",
+        "air-squat",
+        "dumbbell-skull-crushers",
+        "chair-dip",
+        "pull-ups",
+        "leg-raise",
+        "back-extension",
+        "joint-focus-hanging-knee-raise",
+        "joint-focus-seated-calf-raise",
+        "standing-calf-raise",
+        "joint-focus-ring-press",
+        "dumbbell-shoulder-press",
+        "deadlift",
+        "joint-focus-ring-hamstring-curl",
+        "joint-focus-hip-thrust",
+        "joint-focus-curl-variations",
+        "joint-focus-ez-curls",
+        "joint-focus-hanging-tibialis-raises"
+      ],
+      "groups": [
+        {
+          "categoryID": "quads",
+          "exerciseIDs": [
+            "forward-lunge",
+            "joint-focus-cossack-squat",
+            "air-squat"
+          ]
+        },
+        {
+          "categoryID": "triceps",
+          "exerciseIDs": ["dumbbell-skull-crushers", "chair-dip"]
+        },
+        {
+          "categoryID": "pull",
+          "exerciseIDs": ["pull-ups"]
+        },
+        {
+          "categoryID": "core",
+          "exerciseIDs": [
+            "leg-raise",
+            "back-extension",
+            "joint-focus-hanging-knee-raise"
+          ]
+        },
+        {
+          "categoryID": "ankle",
+          "exerciseIDs": [
+            "joint-focus-seated-calf-raise",
+            "standing-calf-raise"
+          ]
+        },
+        {
+          "categoryID": "press",
+          "exerciseIDs": ["joint-focus-ring-press", "dumbbell-shoulder-press"]
+        },
+        {
+          "categoryID": "posterior",
+          "exerciseIDs": [
+            "deadlift",
+            "joint-focus-ring-hamstring-curl",
+            "joint-focus-hip-thrust"
+          ]
+        },
+        {
+          "categoryID": "biceps",
+          "exerciseIDs": ["joint-focus-curl-variations", "joint-focus-ez-curls"]
+        },
+        {
+          "categoryID": "extensors",
+          "exerciseIDs": ["joint-focus-hanging-tibialis-raises"]
+        }
+      ],
+      "supplementaryExercises": {
+        "pull-ups": "inverted-rows",
+        "joint-focus-curl-variations": "joint-focus-forearm-pronation-supination",
+        "joint-focus-ez-curls": "wrist-curls",
+        "joint-focus-hanging-tibialis-raises": "wrist-extensions"
+      }
+    }
+  ]
+}

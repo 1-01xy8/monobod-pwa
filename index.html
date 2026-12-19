@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a665c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta
+      name="description"
+      content="One movement. One day. Your MonoBod program, offline."
+    />
+    <title>MonoBod.</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="icon" href="./icons/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" style="position: absolute">
+      <defs>
+        <filter id="light-contours" color-interpolation-filters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values=".95 .02 .02 0 0 .43 .20 .20 0 0 .45 .18 .18 0 0 0 0 0 1 0"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <main id="app"><p>Opening MonoBod…</p></main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
