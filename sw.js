@@ -1,5 +1,5 @@
 // Bump RELEASE for every shell change. State is held separately in localStorage.
-const RELEASE = "77121c51c367dafa";
+const RELEASE = "1fb0d18563249c89";
 const PREFIX = "monobod-" + new URL(self.registration.scope).pathname + "-";
 const CACHE = PREFIX + RELEASE;
 const SHELL = [

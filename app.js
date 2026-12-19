@@ -453,7 +453,11 @@ root.addEventListener("click", async (event) => {
       registration.addEventListener("updatefound", found);
       try {
         // A fully cached waiting release can also be applied while offline.
-        if (!registration.waiting) await registration.update();
+        if (!registration.waiting) {
+          if (navigator.onLine === false)
+            throw Error("You’re offline. Reconnect to check for a new update.");
+          await registration.update();
+        }
         // Registration properties/events arrive on the next task after update().
         // Keep listening while they are published, then await the complete shell.
         await new Promise((resolve) => setTimeout(resolve, 0));
