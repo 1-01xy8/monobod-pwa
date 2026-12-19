@@ -1,5 +1,5 @@
 // Bump RELEASE for every shell change. State is held separately in localStorage.
-const RELEASE = "9f49e72045cc7881";
+const RELEASE = "77121c51c367dafa";
 const PREFIX = "monobod-" + new URL(self.registration.scope).pathname + "-";
 const CACHE = PREFIX + RELEASE;
 const SHELL = [
@@ -16,7 +16,15 @@ const SHELL = [
   "./icons/people-512.png",
 ];
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) =>
+        cache.addAll(
+          SHELL.map((path) => new Request(path, { cache: "reload" })),
+        ),
+      ),
+  );
 });
 // Allow waiting updates to activate after every old window closes; never replace
 // executing domain code during an unfinished workout.
@@ -29,6 +37,11 @@ self.addEventListener("activate", (event) => {
       await self.clients.claim();
     })(),
   );
+});
+// Only an explicit Check for updates request activates a waiting release.
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "ACTIVATE_UPDATE")
+    event.waitUntil(self.skipWaiting());
 });
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);

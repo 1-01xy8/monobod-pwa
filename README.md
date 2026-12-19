@@ -32,7 +32,7 @@ If the device clock moves behind the last recorded action, recording waits until
 
 ## Offline use and updates
 
-After initial caching, the complete app runs offline. Updates are downloaded when online and take effect after every old MonoBod window closes. Stored configuration and current state remain separate from the app cache. Settings offers an update check.
+After initial caching, the complete app runs offline. Settings → Check for updates downloads a fresh complete version, applies it and reloads that requesting window. No app deletion or manual close/reopen is required for normal software updates. Progress is shown while checking, downloading and applying. A fully cached waiting update can also be applied offline. Failed downloads keep the existing version and saved state intact. If you leave Settings or open a draft during an update, that window waits for your next explicit Settings check before reloading. Other windows and their drafts are not reloaded by this action. Stored configuration/current state remain separate from the app cache.
 
 This website is publicly accessible. There are no analytics or application data uploads. GitHub hosts the static files and receives ordinary website requests; see [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
@@ -52,3 +52,7 @@ Open http://localhost:4173/ on that computer. The output directory must be empty
 The build whitelists static assets and fingerprints their contents into the service-worker version. GitHub Actions builds and publishes the app to Pages on pushes to main or a manual dispatch. Relative assets, manifest scope and start URL support the repository subpath.
 
 Current release verification: 29 source/domain/packaging checks and desktop Chromium/WebKit tests for active/personal/inactive Add to program, simplified navigation/Settings, install-icon metadata, manual workouts, rotation, persistence, offline reopening, mobile layouts and update state preservation. Public HTTPS smoke verification is recorded separately from physical-device testing.
+
+### Existing iPhone icon
+
+iOS-installed icon metadata is separate from application files. A previously installed icon may need one reinstall to adopt the two-person image; removing the installation can remove its local data. That one-time fresh icon installation includes the repaired updater. Older copies cannot execute update-button code they have not loaded yet. Subsequent software updates use Check for updates in place. See [PWA metadata update behaviour](https://web.dev/learn/pwa/update#updating_metadata). Physical iPhone update/install behaviour still requires a device check.

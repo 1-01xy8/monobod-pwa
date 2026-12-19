@@ -1,5 +1,6 @@
 import * as D from "./domain.js";
 const root = document.querySelector("#app");
+const startingController = navigator.serviceWorker?.controller;
 const esc = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -13,7 +14,9 @@ let store,
   route = "today",
   selectedGroup = null,
   selectedExercise = null,
-  offlineReady = false;
+  offlineReady = false,
+  updatePhase = "",
+  updateMessage = "";
 let noticeTimer;
 function notice(message) {
   clearTimeout(noticeTimer);
@@ -193,11 +196,62 @@ function choose() {
 function settings() {
   root.innerHTML =
     pageHeading("Settings") +
-    `<section class="card stack"><label class="toggle-row">Light mode<input id="light" type="checkbox" ${store.state.light ? "checked" : ""}></label>${button("Check for updates", "update", 'class="link"')}<small role="status">${offlineReady ? "Ready for offline use." : "Preparing offline use. Stay online for a moment."}</small></section>`;
+    `<section class="card stack"><label class="toggle-row">Light mode<input id="light" type="checkbox" ${store.state.light ? "checked" : ""}></label>${button(updatePhase || "Check for updates", "update", `class="link" ${updatePhase ? "disabled" : ""}`)}${updateMessage ? `<small role="status">${esc(updateMessage)}</small>` : ""}<small role="status">${offlineReady ? "Ready for offline use." : "Preparing offline use. Stay online for a moment."}</small></section>`;
   document.querySelector("#light").onchange = (e) =>
     act((s) => {
       s.light = e.target.checked;
     });
+}
+function installedWorker(worker) {
+  return new Promise((resolve, reject) => {
+    const finish = (error) => {
+      clearTimeout(timer);
+      worker.removeEventListener("statechange", changed);
+      error ? reject(error) : resolve();
+    };
+    const changed = () => {
+      if (["installed", "activated"].includes(worker.state)) finish();
+      else if (worker.state === "redundant")
+        finish(Error("Update download failed. Try again."));
+    };
+    const timer = setTimeout(
+      () => finish(Error("Update download is taking too long. Try again.")),
+      45000,
+    );
+    worker.addEventListener("statechange", changed);
+    changed();
+  });
+}
+function activateUpdate(worker) {
+  return new Promise((resolve, reject) => {
+    const previous = navigator.serviceWorker.controller;
+    const finish = (error) => {
+      clearTimeout(timer);
+      navigator.serviceWorker.removeEventListener("controllerchange", changed);
+      worker.removeEventListener("statechange", changed);
+      error ? reject(error) : resolve();
+    };
+    const changed = () => {
+      if (
+        navigator.serviceWorker.controller &&
+        navigator.serviceWorker.controller !== previous &&
+        worker.state === "activated"
+      )
+        finish();
+    };
+    const timer = setTimeout(
+      () => finish(Error("The update is not ready yet. Try again.")),
+      20000,
+    );
+    navigator.serviceWorker.addEventListener("controllerchange", changed);
+    worker.addEventListener("statechange", changed);
+    try {
+      worker.postMessage({ type: "ACTIVATE_UPDATE" });
+      changed();
+    } catch (error) {
+      finish(error);
+    }
+  });
 }
 function sheet(title, fields, submit) {
   document.querySelector("dialog")?.remove();
@@ -380,16 +434,71 @@ root.addEventListener("click", async (event) => {
     return;
   }
   if (a === "update") {
+    if (updatePhase) return;
+    const showPhase = (phase) => {
+      updatePhase = phase;
+      if (route === "settings") render();
+    };
+    updateMessage = "";
+    showPhase("Checking for updates…");
     try {
       const registration = await navigator.serviceWorker.getRegistration();
-      await registration?.update();
-      notice(
-        registration?.waiting
-          ? "Update ready. Close all MonoBod windows, then reopen."
-          : "Update check complete.",
-      );
-    } catch {
-      notice("Unable to check for updates. Try when online.");
+      if (!registration?.active)
+        throw Error("Offline support is still preparing. Try again shortly.");
+      let candidate = registration.installing;
+      const found = () => {
+        candidate = registration.installing;
+        if (candidate) showPhase("Downloading update…");
+      };
+      registration.addEventListener("updatefound", found);
+      try {
+        // A fully cached waiting release can also be applied while offline.
+        if (!registration.waiting) await registration.update();
+        // Registration properties/events arrive on the next task after update().
+        // Keep listening while they are published, then await the complete shell.
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        candidate = registration.installing || candidate;
+        if (candidate) {
+          showPhase("Downloading update…");
+          await installedWorker(candidate);
+        }
+      } finally {
+        registration.removeEventListener("updatefound", found);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      if (route !== "settings" || document.querySelector("dialog[open]")) {
+        updateMessage =
+          "Return to Settings and tap Check for updates to apply the downloaded update.";
+        notice(updateMessage);
+        return;
+      }
+      if (!registration.waiting) {
+        // Another window may already have activated the downloaded release.
+        if (navigator.serviceWorker.controller !== startingController) {
+          location.reload();
+          return;
+        }
+        updateMessage = "You’re up to date.";
+      } else {
+        // Settings has no unsaved effort/name sheet. All program/workout changes
+        // are already committed; apply changes only this requesting document.
+        showPhase("Applying update…");
+        await activateUpdate(registration.waiting);
+        if (route !== "settings" || document.querySelector("dialog[open]")) {
+          updateMessage =
+            "Update applied. Return to Settings and tap Check for updates to reload this window.";
+          notice(updateMessage);
+          return;
+        }
+        location.reload();
+        return;
+      }
+    } catch (error) {
+      updateMessage =
+        "Update could not be applied. Your saved data is unchanged. Try again when online.";
+      notice(error.message || updateMessage);
+    } finally {
+      showPhase("");
     }
   }
 });
@@ -435,7 +544,9 @@ try {
         reg.addEventListener("updatefound", () => {
           reg.installing?.addEventListener("statechange", () => {
             if (reg.waiting)
-              notice("Update ready. Close all MonoBod windows to apply.");
+              notice(
+                "Update ready. Open Settings and tap Check for updates to apply.",
+              );
           });
         });
       })
