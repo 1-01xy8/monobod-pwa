@@ -42,6 +42,8 @@ const library = () =>
   );
 const nav = (title) =>
   `<nav>${button("‹ Back", "back")}<strong>${esc(title)}</strong></nav>`;
+const pageHeading = (title) =>
+  `<nav class="page-heading"><h1>${esc(title)}</h1>${button("‹ Back", "back")}</nav>`;
 function act(fn) {
   try {
     store.transaction(fn);
@@ -108,8 +110,8 @@ function today() {
 function program() {
   const p = store.state.program;
   root.innerHTML =
-    nav("Program") +
-    `<h1>Your Program – ${esc(p.name)}</h1><p class="muted">Categories rotate in order. Each category keeps its own exercise position.</p>` +
+    pageHeading("Program") +
+    `<h2 class="program-name">${esc(p.name)}</h2><p class="muted">Categories rotate in order. Each category keeps its own exercise position.</p>` +
     p.groups
       .map(
         (g, gi) =>
@@ -123,12 +125,12 @@ function program() {
           `</section>`,
       )
       .join("") +
-    `<div class="row navcards">${button("Choose program", "choose")}${button("Movement library", "library")}</div>${!store.state.setup ? button("Use this program", "complete-setup", 'class="primary" style="width:100%;margin-top:16px"') : ""}`;
+    `<div class="row navcards">${button("Choose program", "choose")}${button("Movements", "library")}</div>${!store.state.setup ? button("Use this program", "complete-setup", 'class="primary" style="width:100%;margin-top:16px"') : ""}`;
 }
 function movementLibrary() {
   root.innerHTML =
-    nav("Movement library") +
-    `<h1>Movement library</h1><div class="row">${button("Add muscle group", "add-group")}${button("Create exercise", "create-exercise")}</div><label style="margin-top:16px">Search<input id="search" type="search" placeholder="Exercise name"></label><section class="card" id="library-list"></section>`;
+    pageHeading("Movements") +
+    `<div class="row">${button("Add muscle group", "add-group")}${button("Create exercise", "create-exercise")}</div><label style="margin-top:16px">Search<input id="search" type="search" placeholder="Exercise name"></label><section class="card" id="library-list"></section>`;
   drawLibrary("");
   document.querySelector("#search").oninput = (e) =>
     drawLibrary(e.target.value);
@@ -190,8 +192,8 @@ function choose() {
 }
 function settings() {
   root.innerHTML =
-    nav("Settings") +
-    `<h1>Settings</h1><section class="card stack"><label class="toggle-row">Light mode<input id="light" type="checkbox" ${store.state.light ? "checked" : ""}></label>${button("Check for updates", "update", 'class="link"')}<small role="status">${offlineReady ? "Ready for offline use." : "Preparing offline use. Stay online for a moment."}</small></section>`;
+    pageHeading("Settings") +
+    `<section class="card stack"><label class="toggle-row">Light mode<input id="light" type="checkbox" ${store.state.light ? "checked" : ""}></label>${button("Check for updates", "update", 'class="link"')}<small role="status">${offlineReady ? "Ready for offline use." : "Preparing offline use. Stay online for a moment."}</small></section>`;
   document.querySelector("#light").onchange = (e) =>
     act((s) => {
       s.light = e.target.checked;

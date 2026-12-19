@@ -23,7 +23,7 @@ To test offline use, close the app, switch to airplane mode, and reopen it from 
 - Missed unstarted days hold the sequence; a prior started workout advances once on a later local day. A finished first workout may explicitly start the next workout early, at most twice per local day.
 - Automatic targets use only the last three positive unassisted finished totals per program/group/exercise. No dated workout history is stored.
 - Add to program includes the current ready-made/personal program and saved personal programs.
-- Settings keeps Light mode, a compact update check and offline-readiness status. App headers use Back and the page title.
+- Settings keeps Light mode, a compact update check and offline-readiness status. Settings, Program and Movements each have one heading row, with the title on the left and Back on the right. The selected program name appears beneath Program.
 - The Home Screen icon uses the two-person artwork without lettering.
 
 The app has no registration, backend, cloud database, voice, microphone, calendar or alarm integration. Application state stays in this browser on this device. Each device is independent. Removing the installed app or clearing its browser data can remove all local configuration and workout progress. There is no cloud synchronization. Ordinary Settings import/export controls are intentionally absent; a storage-error recovery screen can download/restore a valid recovery file. Native iOS databases cannot be imported.

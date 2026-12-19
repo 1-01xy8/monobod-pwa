@@ -363,3 +363,22 @@ dialog::backdrop {
   margin: 0;
   accent-color: var(--accent);
 }
+
+.page-heading {
+  align-items: baseline;
+  gap: 16px;
+}
+.page-heading h1 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.page-heading button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.program-name {
+  overflow-wrap: anywhere;
+}
