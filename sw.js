@@ -1,5 +1,5 @@
 // Bump RELEASE for every shell change. State is held separately in localStorage.
-const RELEASE = "1fb0d18563249c89";
+const RELEASE = "bbc15974bdd17abe";
 const PREFIX = "monobod-" + new URL(self.registration.scope).pathname + "-";
 const CACHE = PREFIX + RELEASE;
 const SHELL = [
@@ -10,6 +10,7 @@ const SHELL = [
   "./domain.js",
   "./catalogue.json",
   "./contours.png",
+  "./apple-touch-icon.png",
   "./manifest.webmanifest",
   "./icons/apple-touch-people.png",
   "./icons/people-192.png",

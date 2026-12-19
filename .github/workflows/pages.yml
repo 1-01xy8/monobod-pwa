@@ -18,16 +18,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: "22"
       - name: Validate JavaScript
         run: |
           node --check app.js
           node --check domain.js
           node --check sw.js
           node --check scripts/build.mjs
+      - uses: actions/configure-pages@v5
+        id: pages
       - name: Assemble static site
         run: node scripts/build.mjs
-      - uses: actions/configure-pages@v5
+        env:
+          MONOBOD_PUBLIC_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

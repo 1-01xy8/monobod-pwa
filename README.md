@@ -56,3 +56,7 @@ Current release verification: 29 source/domain/packaging checks and desktop Chro
 ### Existing iPhone icon
 
 iOS-installed icon metadata is separate from application files. A previously installed icon may need one reinstall to adopt the two-person image; removing the installation can remove its local data. That one-time fresh icon installation includes the repaired updater. Older copies cannot execute update-button code they have not loaded yet. Subsequent software updates use Check for updates in place. See [PWA metadata update behaviour](https://web.dev/learn/pwa/update#updating_metadata). Physical iPhone update/install behaviour still requires a device check.
+
+### Safari icon declaration
+
+The180px Apple icon is also available at the conventional top-level apple-touch-icon.png path, with explicit PNG type and180x180 size in the page head. The public deployment resolves its icon URL from GitHub Pages base_url using MONOBOD_PUBLIC_URL; local builds retain relative paths. For a different host, set that build variable to the final site base URL. This improves Safari discovery but a successful Home Screen preview still requires device confirmation; do not treat a desktop image-fetch test as proof that an iPhone installed the icon.
