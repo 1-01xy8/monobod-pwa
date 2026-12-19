@@ -41,13 +41,15 @@ const library = () =>
     (e) => !store.state.deleted.includes(e.id),
   );
 const nav = (title) =>
-  `<nav>${button("‹ Back", "back")}<strong>${esc(title)}</strong>${button("⌂ Home", "home")}</nav>`;
+  `<nav>${button("‹ Back", "back")}<strong>${esc(title)}</strong></nav>`;
 function act(fn) {
   try {
     store.transaction(fn);
     render();
+    return true;
   } catch (e) {
     notice(e.message);
+    return false;
   }
 }
 function navigate(next) {
@@ -144,7 +146,11 @@ function editor() {
   const s = store.state,
     e = s.definitions.exercises.find((e) => e.id === selectedExercise),
     g = s.program.groups.find((g) => g.id === selectedGroup),
-    entry = g?.entries.find((v) => v.exerciseID === e.id);
+    entry = g?.entries.find((v) => v.exerciseID === e.id),
+    programs = [
+      s.program,
+      ...Object.values(s.saved).filter((p) => p.id !== s.program.id),
+    ];
   root.innerHTML =
     nav("Exercise") +
     `<h1>${esc(e.name)}</h1><form id="edit-form" class="card"><label>Name<input name="name" required maxlength="160" value="${esc(e.name)}"></label>${
@@ -154,7 +160,7 @@ function editor() {
             entry.supplementaryID,
           )}</select></label>`
         : ""
-    }<button class="primary">Save changes</button></form><section class="card"><label>Add to muscle group<select id="destination">${opts(s.definitions.categories, g?.categoryID ?? e.categoryID)}</select></label>${button("Add to muscle group", "add-selection")}${entry ? button("Move to muscle group", "move-selection") : ""}<hr><label>Add to program<select id="destination-program">${opts(Object.values(s.saved), s.program.id)}</select></label>${button("Add to program", "add-to-program", Object.keys(s.saved).length ? "" : "disabled")}</section>`;
+    }<button class="primary">Save changes</button></form><section class="card"><label>Add to muscle group<select id="destination">${opts(s.definitions.categories, g?.categoryID ?? e.categoryID)}</select></label>${button("Add to muscle group", "add-selection")}${entry ? button("Move to muscle group", "move-selection") : ""}<hr><label>Add to program<select id="destination-program">${opts(programs, s.program.id)}</select></label>${button("Add to program", "add-to-program")}</section>`;
   document.querySelector("#edit-form").onsubmit = (event) => {
     event.preventDefault();
     const f = new FormData(event.target);
@@ -185,27 +191,11 @@ function choose() {
 function settings() {
   root.innerHTML =
     nav("Settings") +
-    `<h1>Settings</h1><section class="card stack"><label>Light mode<input id="light" type="checkbox" ${store.state.light ? "checked" : ""}></label>${button("Export configuration and current state", "export")}<label>Import configuration and current state<input id="import" type="file" accept="application/json,.json"></label><small>Import replaces the current local configuration and workout. Export a backup first. Includes only three automatic-target totals per exercise, without dates or workout history.</small></section><section class="card"><h2>Install MonoBod</h2><p>iPhone or iPad: open this page in Safari, use Share, then Add to Home Screen.</p><p>Android: open in Chrome and choose Install app or Add to Home screen from the menu.</p><p>${offlineReady ? "Ready for offline use." : "Keep this page online until offline caching completes."}</p><p class="muted">Each device keeps its own program. Browser data removal can erase local state. Export a backup before moving devices or clearing data.</p>${button("Check for updates", "update")}<p><small>Updates take effect after all MonoBod windows close. Your saved state stays on this device.</small></p></section>`;
+    `<h1>Settings</h1><section class="card stack"><label class="toggle-row">Light mode<input id="light" type="checkbox" ${store.state.light ? "checked" : ""}></label>${button("Check for updates", "update", 'class="link"')}<small role="status">${offlineReady ? "Ready for offline use." : "Preparing offline use. Stay online for a moment."}</small></section>`;
   document.querySelector("#light").onchange = (e) =>
     act((s) => {
       s.light = e.target.checked;
     });
-  document.querySelector("#import").onchange = async (e) => {
-    const f = e.target.files[0];
-    if (!f) return;
-    if (f.size > 2_000_000) return notice("Import file is too large");
-    if (
-      !confirm("Replace your current configuration and workout with this file?")
-    )
-      return;
-    try {
-      store.import(await f.text());
-      render();
-      notice("Configuration imported");
-    } catch (err) {
-      notice("Import failed: " + err.message);
-    }
-  };
 }
 function sheet(title, fields, submit) {
   document.querySelector("dialog")?.remove();
@@ -235,7 +225,6 @@ root.addEventListener("click", async (event) => {
     entry = b.dataset.entry;
   if (["program", "settings", "library", "choose"].includes(a))
     return navigate(a);
-  if (a === "home") return navigate("today");
   if (a === "back")
     return navigate(
       ["library", "choose", "editor"].includes(route) ? "program" : "today",
@@ -354,7 +343,12 @@ root.addEventListener("click", async (event) => {
     a === "add-to-program"
   ) {
     const categoryID = document.querySelector("#destination").value;
-    return act((s) => {
+    const destinationName =
+      a === "add-to-program"
+        ? document.querySelector("#destination-program").selectedOptions[0]
+            .textContent
+        : groupName(categoryID);
+    const added = act((s) => {
       if (a === "add-to-program") {
         const pid = document.querySelector("#destination-program").value;
         if (pid === s.program.id)
@@ -380,17 +374,7 @@ root.addEventListener("click", async (event) => {
           selectedGroup = dest.id;
         });
     });
-  }
-  if (a === "export") {
-    const blob = new Blob([JSON.stringify(store.state, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "monobod-current-state.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (added) notice("Added to " + destinationName);
     return;
   }
   if (a === "update") {

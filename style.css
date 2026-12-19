@@ -348,3 +348,18 @@ dialog::backdrop {
 :root:not(.dark) .welcome img {
   filter: url(#light-contours);
 }
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  font-size: 17px;
+}
+.toggle-row input {
+  width: 26px;
+  min-height: 32px;
+  margin: 0;
+  accent-color: var(--accent);
+}

@@ -21,9 +21,9 @@ const files = [
   "manifest.webmanifest",
   "catalogue.json",
   "contours.png",
-  "icons/icon.svg",
-  "icons/icon-192.png",
-  "icons/icon-512.png",
+  "icons/apple-touch-people.png",
+  "icons/people-192.png",
+  "icons/people-512.png",
 ];
 await mkdir(output, { recursive: true });
 if ((await readdir(output)).length)

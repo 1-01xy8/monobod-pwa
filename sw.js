@@ -1,5 +1,5 @@
 // Bump RELEASE for every shell change. State is held separately in localStorage.
-const RELEASE = "7815bca73aa36a59";
+const RELEASE = "9f49e72045cc7881";
 const PREFIX = "monobod-" + new URL(self.registration.scope).pathname + "-";
 const CACHE = PREFIX + RELEASE;
 const SHELL = [
@@ -11,9 +11,9 @@ const SHELL = [
   "./catalogue.json",
   "./contours.png",
   "./manifest.webmanifest",
-  "./icons/icon.svg",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
+  "./icons/apple-touch-people.png",
+  "./icons/people-192.png",
+  "./icons/people-512.png",
 ];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)));
