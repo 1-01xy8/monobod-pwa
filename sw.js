@@ -54,11 +54,29 @@ self.addEventListener("fetch", (event) => {
     return;
   event.respondWith(
     (async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(event.request, { ignoreSearch: true });
-      if (cached) return cached;
-      if (event.request.mode === "navigate") return cache.match("./index.html");
-      return fetch(event.request);
+      // iOS can evict Cache Storage independently of an installed app.
+      // Never resolve respondWith with an undefined cache match.
+      try {
+        const cache = await caches.open(CACHE);
+        const cached = await cache.match(event.request, { ignoreSearch: true });
+        if (cached) return cached;
+        if (event.request.mode === "navigate") {
+          const index = await cache.match("./index.html");
+          if (index) return index;
+        }
+      } catch {
+        // Cache Storage may be unavailable; try the live site instead.
+      }
+      try {
+        return await fetch(event.request);
+      } catch {
+        return new Response(
+          event.request.mode === "navigate"
+            ? "MonoBod’s offline copy is unavailable. Connect to the internet and reopen the app. Do not delete the installed app or clear its data."
+            : "Resource unavailable offline.",
+          { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } },
+        );
+      }
     })(),
   );
 });
